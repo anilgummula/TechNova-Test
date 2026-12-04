@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Clock | TechNova</title>
+    <title>Dr. Doom Chronometer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=VT323&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --doom-green: #0a3a1f;
+            --doom-bright-green: #00ff66;
+            --doom-metal: #2b2b2b;
+            --doom-steel: #4a4a4a;
+            --doom-gold: #c5a059;
+            --doom-dark: #050505;
+            --doom-glow: rgba(0, 255, 102, 0.4);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -12,69 +23,146 @@
         }
 
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--doom-dark);
+            background-image: 
+                radial-gradient(circle at center, #11261a 0%, var(--doom-dark) 100%),
+                linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+            color: var(--doom-bright-green);
+            font-family: 'Cinzel', serif;
+            height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
             overflow: hidden;
+            text-transform: uppercase;
         }
 
-        .clock-container {
+        .container {
+            position: relative;
+            background: linear-gradient(135deg, var(--doom-metal), #121212);
+            border: 6px solid var(--doom-gold);
+            border-radius: 12px;
+            padding: 40px 60px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9),
+                        inset 0 0 30px rgba(0, 0, 0, 0.8),
+                        0 0 20px var(--doom-glow);
             text-align: center;
-            background: rgba(30, 41, 59, 0.7);
-            padding: 2.5rem 4rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-width: 90vw;
+            max-width: 600px;
+            width: 90%;
         }
 
-        .time {
-            font-size: clamp(3rem, 10vw, 6rem);
-            font-weight: 700;
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border: 2px solid var(--doom-steel);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            color: var(--doom-gold);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+            border-bottom: 2px solid var(--doom-gold);
+            padding-bottom: 10px;
+        }
+
+        .clock-display {
+            font-family: 'VT323', monospace;
+            font-size: 5rem;
+            color: var(--doom-bright-green);
+            text-shadow: 0 0 10px var(--doom-bright-green),
+                         0 0 20px var(--doom-bright-green);
+            background: #020804;
+            border: 3px inset var(--doom-steel);
+            padding: 10px 20px;
+            margin: 20px 0;
             letter-spacing: 2px;
-            font-variant-numeric: tabular-nums;
-            color: #38bdf8;
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
         }
 
-        .date {
-            margin-top: 1rem;
-            font-size: clamp(1rem, 3vw, 1.25rem);
-            color: #94a3b8;
-            font-weight: 400;
+        .date-display {
+            font-family: 'VT323', monospace;
+            font-size: 1.8rem;
+            color: #8fa89b;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-size: 0.9rem;
+            color: var(--doom-gold);
             letter-spacing: 1px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .corner-rivet {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--doom-steel);
+            border-radius: 50%;
+            box-shadow: inset 1px 1px 2px #000;
+        }
+
+        .top-left { top: 10px; left: 10px; }
+        .top-right { top: 10px; right: 10px; }
+        .bottom-left { bottom: 10px; left: 10px; }
+        .bottom-right { bottom: 10px; right: 10px; }
+
+        @media (max-width: 600px) {
+            .clock-display {
+                font-size: 3.5rem;
+            }
+            .container {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="clock-container">
-        <div id="time" class="time">00:00:00</div>
-        <div id="date" class="date">Loading date...</div>
+    <div class="container">
+        <div class="corner-rivet top-left"></div>
+        <div class="corner-rivet top-right"></div>
+        <div class="corner-rivet bottom-left"></div>
+        <div class="corner-rivet bottom-right"></div>
+
+        <h1>Latverian Chronometer</h1>
+        <div class="date-display" id="date">DOMINIUM INITIALIZING...</div>
+        <div class="clock-display" id="clock">00:00:00</div>
+        <div class="quote">"Doom is master of time itself."</div>
     </div>
 
     <script>
         function updateClock() {
             const now = new Date();
             
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            
-            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            document.getElementById('clock').innerText = `${hours}:${minutes}:${seconds}`;
 
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('date').textContent = now.toLocaleDateString(undefined, options);
+            document.getElementById('date').innerText = now.toLocaleDateString('en-US', options);
         }
 
-        updateClock();
         setInterval(updateClock, 1000);
+        updateClock();
     </script>
-
 </body>
 </html>
