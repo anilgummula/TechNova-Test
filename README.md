@@ -1,6 +1,6 @@
-# Live Clock - TechNova
+# Dr. Doom Clock - TechNova
 
-A modern, responsive single-page static application featuring a live animated clock and calendar date.
+A supreme, Dr. Doom-themed live clock and timer application featuring Latverian aesthetics, complete with metallic armor styling, glowing green accents, and royal decree quotes.
 
 ## Deployment
-Runs on NGINX inside Docker.
+Runs on NGINX inside Docker, exposing port 8080.
