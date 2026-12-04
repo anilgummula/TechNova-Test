@@ -1,131 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Doom Supreme Clock</title>
-  <style>
-    :root {
-      --doom-green: #00ff66;
-      --doom-dark: #0a0f0d;
-      --doom-steel: #2c3531;
-      --doom-silver: #c0c8c3;
-      --doom-gold: #ffd700;
-      --doom-red: #cc0000;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--doom-dark);
-      color: var(--doom-silver);
-      font-family: 'Courier New', Courier, monospace;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background-image: radial-gradient(circle at center, #112218 0%, var(--doom-dark) 100%);
-    }
-    .container {
-      text-align: center;
-      border: 4px solid var(--doom-steel);
-      background: rgba(10, 15, 13, 0.95);
-      padding: 2rem;
-      box-shadow: 0 0 30px rgba(0, 255, 102, 0.2), inset 0 0 15px rgba(0,0,0,0.8);
-      max-width: 500px;
-      width: 90%;
-      position: relative;
-    }
-    .container::before {
-      content: "LATVERIAN STANDARD TIME";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--doom-steel);
-      color: var(--doom-green);
-      padding: 0 10px;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      font-weight: bold;
-    }
-    h1 {
-      color: var(--doom-green);
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      text-shadow: 0 0 10px var(--doom-green);
-      letter-spacing: 1px;
-    }
-    .clock {
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      font-weight: bold;
-      color: #fff;
-      text-shadow: 0 0 15px var(--doom-green), 0 0 5px #fff;
-      margin: 1rem 0;
-    }
-    .date {
-      font-size: 1.1rem;
-      color: var(--doom-silver);
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--doom-steel);
-      padding-bottom: 0.75rem;
-    }
-    .quote {
-      font-style: italic;
-      font-size: 0.9rem;
-      color: var(--doom-gold);
-      min-height: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .footer {
-      margin-top: 1.5rem;
-      font-size: 0.7rem;
-      color: #55665e;
-      letter-spacing: 1px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Doom Supreme Clock</title>
+    <style>
+        :root {
+            --doom-green: #00ff66;
+            --doom-dark-green: #0b3d19;
+            --doom-metal: #2c3539;
+            --doom-metal-light: #4f5d65;
+            --doom-gold: #d4af37;
+            --doom-bg: #090c0f;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--doom-bg);
+            color: var(--doom-green);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            border: 8px solid var(--doom-metal);
+        }
+        .container {
+            text-align: center;
+            background: linear-gradient(135deg, #111a15 0%, #050807 100%);
+            border: 4px solid var(--doom-gold);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.3), inset 0 0 20px rgba(212, 175, 55, 0.2);
+            padding: 2rem 3rem;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: var(--doom-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        .clock {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--doom-green);
+            text-shadow: 0 0 15px var(--doom-green);
+            margin: 1.5rem 0;
+            border-top: 2px dashed var(--doom-metal-light);
+            border-bottom: 2px dashed var(--doom-metal-light);
+            padding: 1rem 0;
+        }
+        .quote {
+            font-style: italic;
+            color: #a3c1ad;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            min-height: 3rem;
+        }
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: var(--doom-metal-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>DR. DOOM CLOCK</h1>
-    <div class="date" id="date-display">LOADING DATE...</div>
-    <div class="clock" id="clock-display">00:00:00</div>
-    <div class="quote" id="quote-display">"TIME BOWS BEFORE VICTOR VON DOOM."</div>
-    <div class="footer">ALL SECONDS BELONG TO LATVERIA</div>
-  </div>
+    <div class="container">
+        <h1>LATVERIAN SUPREME CHRONOMETER</h1>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="quote" id="quote">"All moments bow before Victor Von Doom."</div>
+        <div class="footer">Property of the Monarch of Latveria</div>
+    </div>
 
-  <script>
-    const quotes = [
-      "TIME BOWS BEFORE VICTOR VON DOOM.",
-      "FOOLS! DOOM CONTROLS ALL HOURS.",
-      "LATVERIA REIGNS SUPREME ACROSS THE TIMELINE.",
-      "THERE IS NO DELAY THAT ESCAPES DOOM'S NOTICE.",
-      "THE UNIVERSE TICKS TO DOOM'S COMMAND."
-    ];
+    <script>
+        const quotes = [
+            "All moments bow before Victor Von Doom.",
+            "Time is merely another variable to be conquered by Doom.
+            "Even chronometers recognize absolute authority.",
+            "Every second brings the world closer to Doom's perfection."
+        ];
 
-    function updateClock() {
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
-      
-      document.getElementById('clock-display').textContent = `${hours}:${minutes}:${seconds}`;
-      
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      document.getElementById('date-display').textContent = now.toLocaleDateString('en-US', options).toUpperCase();
-    }
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+        }
 
-    setInterval(updateClock, 1000);
-    updateClock();
+        setInterval(updateClock, 1000);
+        updateClock();
 
-    // Rotate quotes periodically
-    let quoteIndex = 0;
-    setInterval(() => {
-      quoteIndex = (quoteIndex + 1) % quotes.length;
-      document.getElementById('quote-display').textContent = `"${quotes[quoteIndex]}"`;
-    }, 10000);
-  </script>
+        setInterval(() => {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quote').textContent = `"${randomQuote}"`;
+        }, 10000);
+    </script>
 </body>
 </html>
