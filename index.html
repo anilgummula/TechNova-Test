@@ -3,8 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Clock | TechNova</title>
+    <title>LATVERIAN CHRONOMETER // DR. DOOM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --doom-green: #0d2315;
+            --doom-emerald: #133822;
+            --doom-bright-green: #00ff66;
+            --doom-gold: #c5a059;
+            --doom-gold-light: #e6ca82;
+            --doom-metal: #22252a;
+            --doom-metal-light: #3a3f47;
+            --doom-silver: #a6b0c3;
+            --doom-dark: #080a0e;
+            --doom-red: #8b0000;
+            --doom-glow: rgba(0, 255, 102, 0.3);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -12,66 +27,185 @@
         }
 
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--doom-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, var(--doom-emerald) 0%, var(--doom-dark) 85%),
+                linear-gradient(rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.8) 100%);
+            color: var(--doom-silver);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
+            padding: 20px;
         }
 
-        .clock-container {
+        /* Subtle futuristic grid overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            background: linear-gradient(135deg, rgba(19, 56, 34, 0.6), rgba(10, 15, 20, 0.9));
+            border: 3px solid var(--doom-gold);
+            border-radius: 4px;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.2),
+                        inset 0 0 20px rgba(0, 255, 102, 0.1);
+            padding: 40px 30px;
             text-align: center;
-            background: rgba(30, 41, 59, 0.7);
-            padding: 2.5rem 4rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-width: 90vw;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Decorative Doom Armor Corners */
+        .container::before,
+        .container::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: var(--doom-gold);
+            border-style: solid;
+        }
+        .container::before {
+            top: -3px;
+            left: -3px;
+            border-width: 3px 0 0 3px;
+        }
+        .container::after {
+            bottom: -3px;
+            right: -3px;
+            border-width: 0 3px 3px 0;
+        }
+
+        .header-tag {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: var(--doom-gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.8rem;
+            color: var(--doom-gold-light);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(197, 160, 89, 0.4);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .clock-frame {
+            background: var(--doom-dark);
+            border: 2px solid var(--doom-metal-light);
+            border-radius: 2px;
+            padding: 30px 20px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .clock-frame::after {
+            content: "LATVERIAN STANDARD TIME";
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-size: 0.6rem;
+            color: var(--doom-silver);
+            letter-spacing: 2px;
+            opacity: 0.5;
         }
 
         .time {
-            font-size: clamp(3rem, 10vw, 6rem);
-            font-weight: 700;
-            letter-spacing: 2px;
-            font-variant-numeric: tabular-nums;
-            color: #38bdf8;
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--doom-bright-green);
+            text-shadow: 0 0 15px var(--doom-glow), 0 0 30px rgba(0, 255, 102, 0.2);
+            letter-spacing: 4px;
+            line-height: 1;
         }
 
         .date {
-            margin-top: 1rem;
-            font-size: clamp(1rem, 3vw, 1.25rem);
-            color: #94a3b8;
-            font-weight: 400;
+            font-size: 1.2rem;
+            color: var(--doom-silver);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        .footer-quote {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.75rem;
+            color: var(--doom-gold);
+            margin-top: 25px;
             letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 15px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            .time {
+                font-size: 3rem;
+                letter-spacing: 2px;
+            }
+            .date {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="clock-container">
-        <div id="time" class="time">00:00:00</div>
-        <div id="date" class="date">Loading date...</div>
+    <div class="container">
+        <div class="header-tag">// PROPERTY OF VICTOR VON DOOM //</div>
+        <h1>CHRONOMETER OF LATVERIA</h1>
+        
+        <div class="clock-frame">
+            <div id="clock" class="time">00:00:00</div>
+            <div id="date" class="date">LOADING...</div>
+        </div>
+
+        <div class="footer-quote">"TIME BENDS ONLY TO THE WILL OF DOOM."</div>
     </div>
 
     <script>
         function updateClock() {
             const now = new Date();
             
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
+            // Format time with leading zeros
+            let hours = String(now.getHours()).padStart(2, '0');
+            let minutes = String(now.getMinutes()).padStart(2, '0');
+            let seconds = String(now.getSeconds()).padStart(2, '0');
             
-            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
-
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+            
+            // Format date
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('date').textContent = now.toLocaleDateString(undefined, options);
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
         }
 
+        // Update immediately and then every second
         updateClock();
         setInterval(updateClock, 1000);
     </script>
