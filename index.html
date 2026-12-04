@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LATVERIAN CHRONOMETER // DR. DOOM</title>
+    <title>LATVERIAN CHRONOMETER // DOOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
-            --doom-green: #0d2315;
-            --doom-emerald: #133822;
+            --doom-green: #0a3a25;
+            --doom-emerald: #104e32;
             --doom-bright-green: #00ff66;
-            --doom-gold: #c5a059;
-            --doom-gold-light: #e6ca82;
+            --doom-glow: rgba(0, 255, 102, 0.4);
             --doom-metal: #22252a;
-            --doom-metal-light: #3a3f47;
-            --doom-silver: #a6b0c3;
-            --doom-dark: #080a0e;
-            --doom-red: #8b0000;
-            --doom-glow: rgba(0, 255, 102, 0.3);
+            --doom-steel: #3d4450;
+            --doom-gold: #c5a059;
+            --doom-gold-glow: rgba(197, 160, 89, 0.6);
+            --doom-dark: #07090b;
         }
 
         * {
@@ -29,145 +29,126 @@
         body {
             background-color: var(--doom-dark);
             background-image: 
-                radial-gradient(circle at 50% 50%, var(--doom-emerald) 0%, var(--doom-dark) 85%),
-                linear-gradient(rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.8) 100%);
-            color: var(--doom-silver);
+                radial-gradient(circle at 50% 50%, rgba(10, 58, 37, 0.4) 0%, rgba(7, 9, 11, 0.95) 80%),
+                linear-gradient(rgba(0, 0, 0, 0.6) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.6) 2px, transparent 2px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
             font-family: 'Share Tech Mono', monospace;
-            min-height: 100vh;
+            color: var(--doom-bright-green);
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            overflow-x: hidden;
-            padding: 20px;
+            overflow: hidden;
+            position: relative;
         }
 
-        /* Subtle futuristic grid overlay */
         body::before {
             content: "";
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: -1;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 10;
             pointer-events: none;
         }
 
         .container {
             position: relative;
-            width: 100%;
-            max-width: 650px;
-            background: linear-gradient(135deg, rgba(19, 56, 34, 0.6), rgba(10, 15, 20, 0.9));
-            border: 3px solid var(--doom-gold);
-            border-radius: 4px;
-            box-shadow: 0 0 30px rgba(197, 160, 89, 0.2),
-                        inset 0 0 20px rgba(0, 255, 102, 0.1);
-            padding: 40px 30px;
+            z-index: 20;
             text-align: center;
-            backdrop-filter: blur(5px);
+            padding: 2.5rem 3.5rem;
+            background: linear-gradient(135deg, rgba(34, 37, 42, 0.95), rgba(10, 58, 37, 0.85));
+            border: 3px solid var(--doom-gold);
+            box-shadow: 
+                0 0 30px rgba(0, 0, 0, 0.9),
+                inset 0 0 20px rgba(0, 0, 0, 0.8),
+                0 0 20px var(--doom-gold-glow);
+            border-radius: 4px;
+            max-width: 650px;
+            width: 90%;
         }
 
-        /* Decorative Doom Armor Corners */
-        .container::before,
         .container::after {
             content: "";
             position: absolute;
-            width: 20px;
-            height: 20px;
-            border-color: var(--doom-gold);
-            border-style: solid;
-        }
-        .container::before {
-            top: -3px;
-            left: -3px;
-            border-width: 3px 0 0 3px;
-        }
-        .container::after {
-            bottom: -3px;
-            right: -3px;
-            border-width: 0 3px 3px 0;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid var(--doom-bright-green);
+            opacity: 0.3;
+            pointer-events: none;
         }
 
-        .header-tag {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 0.85rem;
-            letter-spacing: 4px;
+        .crest {
+            font-size: 2rem;
             color: var(--doom-gold);
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px var(--doom-gold-glow);
+            letter-spacing: 3px;
         }
 
         h1 {
             font-family: 'Cinzel Decorative', serif;
             font-size: 1.8rem;
-            color: var(--doom-gold-light);
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-            text-shadow: 0 2px 10px rgba(197, 160, 89, 0.4);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
-            padding-bottom: 15px;
+            font-weight: 900;
+            color: #e5e7eb;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px #000, 0 0 10px var(--doom-gold);
+            border-bottom: 2px solid var(--doom-gold);
+            padding-bottom: 0.75rem;
         }
 
         .clock-frame {
-            background: var(--doom-dark);
-            border: 2px solid var(--doom-metal-light);
+            background: rgba(7, 9, 11, 0.9);
+            border: 2px solid var(--doom-steel);
+            padding: 1.5rem 1rem;
             border-radius: 2px;
-            padding: 30px 20px;
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
-            position: relative;
-            margin-bottom: 25px;
-        }
-
-        .clock-frame::after {
-            content: "LATVERIAN STANDARD TIME";
-            position: absolute;
-            bottom: 5px;
-            right: 10px;
-            font-size: 0.6rem;
-            color: var(--doom-silver);
-            letter-spacing: 2px;
-            opacity: 0.5;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9);
+            margin-bottom: 1.25rem;
         }
 
         .time {
-            font-size: 4.5rem;
+            font-size: 4.2rem;
             font-weight: bold;
+            letter-spacing: 3px;
             color: var(--doom-bright-green);
-            text-shadow: 0 0 15px var(--doom-glow), 0 0 30px rgba(0, 255, 102, 0.2);
-            letter-spacing: 4px;
-            line-height: 1;
+            text-shadow: 0 0 15px var(--doom-glow), 0 0 30px var(--doom-glow);
         }
 
         .date {
             font-size: 1.2rem;
-            color: var(--doom-silver);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-top: 15px;
-        }
-
-        .footer-quote {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 0.75rem;
             color: var(--doom-gold);
-            margin-top: 25px;
-            letter-spacing: 1px;
-            opacity: 0.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px var(--doom-gold-glow);
         }
 
-        /* Responsive Design */
+        .footer-stamp {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
         @media (max-width: 600px) {
             .container {
-                padding: 25px 15px;
+                padding: 1.5rem 1rem;
             }
             h1 {
                 font-size: 1.3rem;
+                letter-spacing: 2px;
             }
             .time {
-                font-size: 3rem;
-                letter-spacing: 2px;
+                font-size: 2.8rem;
             }
             .date {
                 font-size: 1rem;
@@ -176,39 +157,36 @@
     </style>
 </head>
 <body>
-
     <div class="container">
-        <div class="header-tag">// PROPERTY OF VICTOR VON DOOM //</div>
-        <h1>CHRONOMETER OF LATVERIA</h1>
-        
+        <div class="crest">⚙ V.V. ⚙</div>
+        <h1>Latverian Chronometer</h1>
         <div class="clock-frame">
-            <div id="clock" class="time">00:00:00</div>
-            <div id="date" class="date">LOADING...</div>
+            <div class="time" id="clock">00:00:00</div>
         </div>
-
-        <div class="footer-quote">"TIME BENDS ONLY TO THE WILL OF DOOM."</div>
+        <div class="date" id="date">LOADING CALENDAR...</div>
+        <div class="footer-stamp">Property of Victor Von Doom</div>
     </div>
 
     <script>
         function updateClock() {
             const now = new Date();
             
-            // Format time with leading zeros
-            let hours = String(now.getHours()).padStart(2, '0');
-            let minutes = String(now.getMinutes()).padStart(2, '0');
-            let seconds = String(now.getSeconds()).padStart(2, '0');
-            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
             document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
-            
-            // Format date
+
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
         }
 
-        // Update immediately and then every second
-        updateClock();
         setInterval(updateClock, 1000);
+        updateClock();
     </script>
-
 </body>
 </html>
