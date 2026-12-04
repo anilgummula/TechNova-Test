@@ -1,6 +1,3 @@
-# Live Clock - TechNova
+# Live Clock - Doctor Doom Edition
 
-A modern, responsive single-page static application featuring a live animated clock and calendar date.
-
-## Deployment
-Runs on NGINX inside Docker.
+A Latverian-themed live digital clock built with HTML, CSS, and JavaScript, served via Nginx.

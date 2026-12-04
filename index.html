@@ -3,78 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Clock | TechNova</title>
+    <title>Doctor Doom Time Portal</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        :root {
+            --doom-green: #0b6623;
+            --doom-bright: #00ff66;
+            --doom-metal: #71797E;
+            --doom-dark: #121212;
+            --doom-gold: #d4af37;
         }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--doom-dark);
+            color: var(--doom-bright);
+            font-family: 'Courier New', Courier, monospace;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             overflow: hidden;
+            background-image: radial-gradient(circle, #1a2e1a 0%, #000000 100%);
         }
-
-        .clock-container {
+        .container {
+            border: 4px solid var(--doom-metal);
+            background: rgba(10, 15, 10, 0.95);
+            padding: 2rem 3rem;
             text-align: center;
-            background: rgba(30, 41, 59, 0.7);
-            padding: 2.5rem 4rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-width: 90vw;
+            box-shadow: 0 0 40px var(--doom-green);
+            position: relative;
         }
-
-        .time {
-            font-size: clamp(3rem, 10vw, 6rem);
-            font-weight: 700;
+        .container::before {
+            content: "LATVERIAN CHRONOMETER";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--doom-dark);
+            padding: 0 10px;
+            color: var(--doom-gold);
+            font-size: 0.8rem;
             letter-spacing: 2px;
-            font-variant-numeric: tabular-nums;
-            color: #38bdf8;
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
         }
-
+        h1 {
+            color: var(--doom-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .clock {
+            font-size: 3.5rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--doom-bright);
+            margin-bottom: 1rem;
+        }
         .date {
-            margin-top: 1rem;
-            font-size: clamp(1rem, 3vw, 1.25rem);
-            color: #94a3b8;
-            font-weight: 400;
+            font-size: 1.1rem;
+            color: var(--doom-metal);
             letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
-
-    <div class="clock-container">
-        <div id="time" class="time">00:00:00</div>
-        <div id="date" class="date">Loading date...</div>
+    <div class="container">
+        <h1>Property of Victor Von Doom</h1>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date">Loading...</div>
     </div>
-
     <script>
         function updateClock() {
             const now = new Date();
-            
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            
-            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
-
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('date').textContent = now.toLocaleDateString(undefined, options);
+            document.getElementById('clock').textContent = now.toTimeString().split(' ')[0];
+            document.getElementById('date').textContent = now.toDateString();
         }
-
-        updateClock();
         setInterval(updateClock, 1000);
+        updateClock();
     </script>
-
 </body>
 </html>
